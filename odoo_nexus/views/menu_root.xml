@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action window for API Users -->
+    <record id="action_api_user" model="ir.actions.act_window">
+        <field name="name">API Users</field>
+        <field name="res_model">api.user</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Create your first API User</p>
+        </field>
+    </record>
+
+    <!-- Action window for API Endpoints -->
+    <record id="action_api_endpoint" model="ir.actions.act_window">
+        <field name="name">API Endpoints</field>
+        <field name="res_model">api.endpoint</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Scan modules to discover API endpoints</p>
+        </field>
+    </record>
+
+    <!-- Server action: create a fresh dashboard record and open it -->
+    <record id="action_api_dashboard" model="ir.actions.server">
+        <field name="name">Open API Dashboard</field>
+        <field name="model_id" ref="model_api_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.create({}).action_open()</field>
+    </record>
+
+    <!-- URL action: open the interactive API docs page -->
+    <record id="action_api_docs" model="ir.actions.act_url">
+        <field name="name">API Docs</field>
+        <field name="url">/api/docs</field>
+        <field name="target">self</field>
+    </record>
+
+    <!-- Root menu for Odoo Nexus -->
+    <menuitem id="menu_odoo_nexus_root" name="Odoo Nexus" sequence="10" web_icon="odoo_nexus,static/description/Nexus-Logo.png"/>
+
+    <!-- Dashboard menu (sequence 5 — first) -->
+    <menuitem id="menu_odoo_nexus_dashboard" name="Dashboard"
+              parent="menu_odoo_nexus_root"
+              action="action_api_dashboard"
+              sequence="5"/>
+
+    <!-- API Docs menu (sequence 15) -->
+    <menuitem id="menu_odoo_nexus_sandbox" name="API Docs"
+              parent="menu_odoo_nexus_root"
+              action="action_api_docs"
+              sequence="15"/>
+
+    <!-- Sub-menu for API Users -->
+    <menuitem id="menu_odoo_nexus_users" name="API Users" parent="menu_odoo_nexus_root" action="action_api_user" sequence="10"/>
+
+    <!-- Sub-menu for API Endpoints -->
+    <menuitem id="menu_odoo_nexus_endpoints" name="Endpoints" parent="menu_odoo_nexus_root" action="action_api_endpoint" sequence="20"/>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_cpca_articles" model="res.groups.privilege">
+        <field name="name">Articles</field>
+        <field name="sequence">40</field>
+        <field name="category_id" ref="base.module_category_website"/>
+    </record>
+    <record id="group_cpca_articles_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_cpca_articles"/>
+    </record>
+    <record id="group_cpca_articles_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_cpca_articles"/>
+        <field name="implied_ids" eval="[(4, ref('group_cpca_articles_user'))]"/>
+    </record>
+    <record id="group_cpca_articles_website" model="res.groups">
+        <field name="name">CPCA Website Integration</field>
+        <field name="comment">Read-only access for the CPCA website integration user.</field>
+    </record>
+</odoo>

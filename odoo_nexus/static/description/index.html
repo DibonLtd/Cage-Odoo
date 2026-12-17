@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Odoo Nexus</title>
+</head>
+<body style="margin:0;padding:0;background:#0c1221;color:#d8e2f4;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.6;">
+
+<!-- ══ HEADER ══ -->
+<div style="background:#111827;border-bottom:1px solid #1e2d47;padding:32px 40px 0;">
+  <div style="max-width:960px;margin:0 auto;">
+
+    <!-- Logo + title row -->
+    <div style="display:flex;align-items:flex-start;gap:18px;padding-bottom:24px;">
+      <div style="width:60px;height:60px;border-radius:10px;overflow:hidden;border:1px solid #263a5e;flex-shrink:0;background:#0a1220;">
+        <img src="Nexus-Logo.png" alt="Nexus" style="width:60px;height:60px;object-fit:cover;display:block;"/>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:22px;font-weight:700;color:#eef2ff;letter-spacing:-0.3px;margin-bottom:5px;">Odoo Nexus</div>
+        <div style="font-size:13px;color:#6b7fa0;margin-bottom:14px;max-width:560px;">REST API gateway, interactive documentation hub, and AI-powered developer assistant — built natively for Odoo.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:5px;border:1px solid #1c3550;background:#0d1e33;color:#4faff5;">v0.2.0</span>
+          <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:5px;border:1px solid #183a28;background:#0b1e16;color:#36c98a;">Odoo 17+</span>
+          <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:5px;border:1px solid #261d4a;background:#110d24;color:#8b6ff0;">AI Ready</span>
+          <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:5px;border:1px solid #263a5e;background:#151f33;color:#6b7fa0;">LGPL-3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Capability strip -->
+    <div style="border-top:1px solid #1e2d47;display:flex;">
+
+      <div style="flex:1;display:flex;align-items:center;gap:10px;padding:13px 18px 13px 0;border-right:1px solid #1e2d47;">
+        <div style="width:30px;height:30px;background:#151f33;border:1px solid #263a5e;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4faff5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="13.5" y2="13.5"/></svg>
+        </div>
+        <div><div style="font-size:12px;font-weight:600;color:#d8e2f4;">Auto Discovery</div><div style="font-size:11px;color:#4d5e7a;">Scans all installed modules</div></div>
+      </div>
+
+      <div style="flex:1;display:flex;align-items:center;gap:10px;padding:13px 18px;border-right:1px solid #1e2d47;">
+        <div style="width:30px;height:30px;background:#151f33;border:1px solid #263a5e;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#36c98a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1l6 2.5v4c0 3.5-3 6.5-6 7.5C5 14 2 11 2 7.5v-4L8 1z"/></svg>
+        </div>
+        <div><div style="font-size:12px;font-weight:600;color:#d8e2f4;">Bearer Auth</div><div style="font-size:11px;color:#4d5e7a;">Secure API key tokens</div></div>
+      </div>
+
+      <div style="flex:1;display:flex;align-items:center;gap:10px;padding:13px 18px;border-right:1px solid #1e2d47;">
+        <div style="width:30px;height:30px;background:#151f33;border:1px solid #263a5e;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#f0a020" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1L3 9h5l-1 6 7-9h-5L9 1z"/></svg>
+        </div>
+        <div><div style="font-size:12px;font-weight:600;color:#d8e2f4;">Full CRUD</div><div style="font-size:11px;color:#4d5e7a;">GET · POST · PUT · DELETE</div></div>
+      </div>
+
+      <div style="flex:1;display:flex;align-items:center;gap:10px;padding:13px 0 13px 18px;">
+        <div style="width:30px;height:30px;background:#151f33;border:1px solid #263a5e;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#8b6ff0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="14" height="14" rx="2"/><line x1="4" y1="5" x2="12" y2="5"/><line x1="4" y1="8" x2="9" y2="8"/><line x1="4" y1="11" x2="7" y2="11"/></svg>
+        </div>
+        <div><div style="font-size:12px;font-weight:600;color:#d8e2f4;">OpenAPI 3.0</div><div style="font-size:11px;color:#4d5e7a;">Full spec export</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div style="max-width:960px;margin:0 auto;padding:40px 40px 64px;">
+
+  <!-- ── KEY FEATURES ── -->
+  <div style="margin-bottom:48px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <div style="font-size:16px;font-weight:700;color:#eef2ff;white-space:nowrap;">Key Features</div>
+      <div style="flex:1;height:1px;background:#1e2d47;"></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+
+      <div style="flex:1;min-width:260px;background:#151f33;border:1px solid #1e2d47;border-radius:8px;padding:18px;">
+        <div style="width:32px;height:32px;background:#111827;border:1px solid #263a5e;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#4faff5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="13.5" y2="13.5"/></svg>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:6px;">Auto Endpoint Discovery</div>
+        <div style="font-size:12px;color:#6b7fa0;line-height:1.6;">Scan all installed Odoo modules and automatically register REST API endpoints — no manual configuration needed.</div>
+      </div>
+
+      <div style="flex:1;min-width:260px;background:#151f33;border:1px solid #1e2d47;border-radius:8px;padding:18px;">
+        <div style="width:32px;height:32px;background:#111827;border:1px solid #263a5e;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#7dd8f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="1" width="10" height="14" rx="1.5"/><line x1="5" y1="5" x2="11" y2="5"/><line x1="5" y1="8" x2="11" y2="8"/><line x1="5" y1="11" x2="8" y2="11"/></svg>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:6px;">Interactive API Hub</div>
+        <div style="font-size:12px;color:#6b7fa0;line-height:1.6;">A built-in documentation portal to browse, search, and test all endpoints directly in your browser.</div>
+      </div>
+
+      <div style="flex:1;min-width:260px;background:#151f33;border:1px solid #1e2d47;border-radius:8px;padding:18px;">
+        <div style="width:32px;height:32px;background:#111827;border:1px solid #263a5e;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#36c98a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1l6 2.5v4c0 3.5-3 6.5-6 7.5C5 14 2 11 2 7.5v-4L8 1z"/></svg>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:6px;">Bearer Token Auth</div>
+        <div style="font-size:12px;color:#6b7fa0;line-height:1.6;">Create API users and issue secure API keys. Granular per-endpoint access control built in from day one.</div>
+      </div>
+
+      <div style="flex:1;min-width:260px;background:#151f33;border:1px solid #1e2d47;border-radius:8px;padding:18px;">
+        <div style="width:32px;height:32px;background:#111827;border:1px solid #263a5e;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#f0a020" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1L3 9h5l-1 6 7-9h-5L9 1z"/></svg>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:6px;">Full CRUD Support</div>
+        <div style="font-size:12px;color:#6b7fa0;line-height:1.6;">Out-of-the-box GET, POST, PUT, PATCH, and DELETE on every Odoo model via clean REST routes.</div>
+      </div>
+
+      <div style="flex:1;min-width:260px;background:#151f33;border:1px solid #1e2d47;border-radius:8px;padding:18px;">
+        <div style="width:32px;height:32px;background:#111827;border:1px solid #263a5e;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#4faff5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1v6L2 13a1 1 0 001 1h10a1 1 0 001-1L10 7V1"/><line x1="5.5" y1="1" x2="10.5" y2="1"/></svg>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:6px;">Live API Sandbox</div>
+        <div style="font-size:12px;color:#6b7fa0;line-height:1.6;">Test any endpoint directly — configure auth, add params, fire requests, and inspect responses in real time.</div>
+      </div>
+
+      <div style="flex:1;min-width:260px;background:#151f33;border:1px solid #1e2d47;border-radius:8px;padding:18px;">
+        <div style="width:32px;height:32px;background:#111827;border:1px solid #263a5e;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#8b6ff0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="1" x2="8" y2="10"/><polyline points="4,6 8,10 12,6"/><path d="M2 12v2a1 1 0 001 1h10a1 1 0 001-1v-2"/></svg>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:6px;">OpenAPI Export</div>
+        <div style="font-size:12px;color:#6b7fa0;line-height:1.6;">Download a full OpenAPI 3.0 specification for all endpoints, or filter by module for targeted integration.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- divider -->
+  <div style="height:1px;background:#1e2d47;margin-bottom:48px;"></div>
+
+  <!-- ── NEXA AI ── -->
+  <div style="margin-bottom:48px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <div style="font-size:16px;font-weight:700;color:#eef2ff;white-space:nowrap;">Nexa AI Assistant</div>
+      <div style="flex:1;height:1px;background:#1e2d47;"></div>
+    </div>
+
+    <div style="background:#151f33;border:1px solid #1e2d47;border-radius:8px;overflow:hidden;">
+      <div style="display:flex;gap:24px;padding:24px;align-items:flex-start;">
+        <img src="Nexa-Logo.png" alt="Nexa" style="width:88px;height:88px;border-radius:8px;object-fit:cover;border:1px solid #263a5e;flex-shrink:0;display:block;background:#0a1220;"/>
+        <div style="flex:1;">
+          <div style="font-size:15px;font-weight:700;color:#eef2ff;margin-bottom:8px;">Intelligent API Agent — built into Nexus</div>
+          <div style="font-size:13px;color:#6b7fa0;line-height:1.65;margin-bottom:16px;">Nexa is an agentic AI assistant that lives inside Odoo Nexus. Ask it to generate integration code in any language, explain what an endpoint does, debug a failed request, or kick off a new module scan. It connects directly to your Odoo data, so answers are always accurate and in context.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:11px;font-weight:600;color:#d8e2f4;background:#111827;border:1px solid #263a5e;border-radius:5px;padding:3px 10px;">Google Gemini</span>
+            <span style="font-size:11px;font-weight:600;color:#d8e2f4;background:#111827;border:1px solid #263a5e;border-radius:5px;padding:3px 10px;">OpenAI GPT</span>
+            <span style="font-size:11px;font-weight:600;color:#d8e2f4;background:#111827;border:1px solid #263a5e;border-radius:5px;padding:3px 10px;">Claude · Anthropic</span>
+            <span style="font-size:11px;font-weight:600;color:#d8e2f4;background:#111827;border:1px solid #263a5e;border-radius:5px;padding:3px 10px;">Mistral AI</span>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #1e2d47;padding:12px 24px;display:flex;gap:28px;flex-wrap:wrap;">
+        <div style="font-size:12px;color:#6b7fa0;"><span style="color:#4faff5;font-weight:600;">Multi-provider</span> — plug in whichever model your team prefers</div>
+        <div style="font-size:12px;color:#6b7fa0;"><span style="color:#4faff5;font-weight:600;">Context-aware</span> — reads your endpoint registry live</div>
+        <div style="font-size:12px;color:#6b7fa0;"><span style="color:#4faff5;font-weight:600;">Code generation</span> — Python, JS, curl and more</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- divider -->
+  <div style="height:1px;background:#1e2d47;margin-bottom:48px;"></div>
+
+  <!-- ── REST API REFERENCE ── -->
+  <div style="margin-bottom:48px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <div style="font-size:16px;font-weight:700;color:#eef2ff;white-space:nowrap;">REST API Reference</div>
+      <div style="flex:1;height:1px;background:#1e2d47;"></div>
+    </div>
+
+    <div style="border:1px solid #1e2d47;border-radius:8px;overflow:hidden;">
+      <!-- thead -->
+      <div style="background:#111827;border-bottom:1px solid #1e2d47;padding:8px 16px;display:flex;gap:12px;">
+        <div style="width:68px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#3d4e6a;flex-shrink:0;">Method</div>
+        <div style="flex:1;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#3d4e6a;">Endpoint</div>
+        <div style="flex:1.4;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#3d4e6a;">Description</div>
+      </div>
+      <!-- rows -->
+      <div style="background:#151f33;border-bottom:1px solid #1e2d47;padding:9px 16px;display:flex;gap:12px;align-items:center;">
+        <div style="width:68px;flex-shrink:0;"><span style="font-family:monospace;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#091a10;color:#36c98a;border:1px solid #163a22;">GET</span></div>
+        <div style="flex:1;font-family:monospace;font-size:12px;color:#7dd8f5;">/api/v1/health</div>
+        <div style="flex:1.4;font-size:12px;color:#3d4e6a;">Health check — verify the API is reachable</div>
+      </div>
+      <div style="background:#151f33;border-bottom:1px solid #1e2d47;padding:9px 16px;display:flex;gap:12px;align-items:center;">
+        <div style="width:68px;flex-shrink:0;"><span style="font-family:monospace;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#091a10;color:#36c98a;border:1px solid #163a22;">GET</span></div>
+        <div style="flex:1;font-family:monospace;font-size:12px;color:#7dd8f5;">/api/v1/endpoints</div>
+        <div style="flex:1.4;font-size:12px;color:#3d4e6a;">List all registered endpoints</div>
+      </div>
+      <div style="background:#151f33;border-bottom:1px solid #1e2d47;padding:9px 16px;display:flex;gap:12px;align-items:center;">
+        <div style="width:68px;flex-shrink:0;"><span style="font-family:monospace;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#091a10;color:#36c98a;border:1px solid #163a22;">GET</span></div>
+        <div style="flex:1;font-family:monospace;font-size:12px;color:#7dd8f5;">/api/v1/{path}</div>
+        <div style="flex:1.4;font-size:12px;color:#3d4e6a;">List records — domain, limit, offset, order</div>
+      </div>
+      <div style="background:#151f33;border-bottom:1px solid #1e2d47;padding:9px 16px;display:flex;gap:12px;align-items:center;">
+        <div style="width:68px;flex-shrink:0;"><span style="font-family:monospace;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#091a10;color:#36c98a;border:1px solid #163a22;">GET</span></div>
+        <div style="flex:1;font-family:monospace;font-size:12px;color:#7dd8f5;">/api/v1/{path}/{id}</div>
+        <div style="flex:1.4;font-size:12px;color:#3d4e6a;">Read a single record by ID</div>
+      </div>
+      <div style="background:#151f33;border-bottom:1px solid #1e2d47;padding:9px 16px;display:flex;gap:12px;align-items:center;">
+        <div style="width:68px;flex-shrink:0;"><span style="font-family:monospace;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#0d1d33;color:#4faff5;border:1px solid #1c3550;">POST</span></div>
+        <div style="flex:1;font-family:monospace;font-size:12px;color:#7dd8f5;">/api/v1/{path}</div>
+        <div style="flex:1.4;font-size:12px;color:#3d4e6a;">Create a new record</div>
+      </div>
+      <div style="background:#151f33;border-bottom:1px solid #1e2d47;padding:9px 16px;display:flex;gap:12px;align-items:center;">
+        <div style="width:68px;flex-shrink:0;"><span style="font-family:monospace;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#231800;color:#f0a020;border:1px solid #3d2c00;">PUT</span></div>
+        <div style="flex:1;font-family:monospace;font-size:12px;color:#7dd8f5;">/api/v1/{path}/{id}</div>
+        <div style="flex:1.4;font-size:12px;color:#3d4e6a;">Update an existing record</div>
+      </div>
+      <div style="background:#151f33;border-bottom:1px solid #1e2d47;padding:9px 16px;display:flex;gap:12px;align-items:center;">
+        <div style="width:68px;flex-shrink:0;"><span style="font-family:monospace;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#230d0d;color:#e86060;border:1px solid #3d1818;">DELETE</span></div>
+        <div style="flex:1;font-family:monospace;font-size:12px;color:#7dd8f5;">/api/v1/{path}/{id}</div>
+        <div style="flex:1.4;font-size:12px;color:#3d4e6a;">Delete a record</div>
+      </div>
+      <div style="background:#151f33;padding:9px 16px;display:flex;gap:12px;align-items:center;">
+        <div style="width:68px;flex-shrink:0;"><span style="font-family:monospace;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#0d1d33;color:#4faff5;border:1px solid #1c3550;">POST</span></div>
+        <div style="flex:1;font-family:monospace;font-size:12px;color:#7dd8f5;">/api/v1/scan</div>
+        <div style="flex:1.4;font-size:12px;color:#3d4e6a;">Trigger module scan to discover endpoints</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- divider -->
+  <div style="height:1px;background:#1e2d47;margin-bottom:48px;"></div>
+
+  <!-- ── AUTHENTICATION ── -->
+  <div style="margin-bottom:48px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <div style="font-size:16px;font-weight:700;color:#eef2ff;white-space:nowrap;">Authentication</div>
+      <div style="flex:1;height:1px;background:#1e2d47;"></div>
+    </div>
+
+    <!-- code block 1 -->
+    <div style="margin-bottom:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#111827;border:1px solid #263a5e;border-bottom:none;border-radius:7px 7px 0 0;padding:6px 14px;">
+        <div style="display:flex;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#263a5e;display:inline-block;"></span><span style="width:9px;height:9px;border-radius:50%;background:#263a5e;display:inline-block;"></span><span style="width:9px;height:9px;border-radius:50%;background:#263a5e;display:inline-block;"></span></div>
+        <span style="font-size:10px;font-weight:600;color:#3d4e6a;text-transform:uppercase;letter-spacing:0.5px;">HTTP Header</span>
+      </div>
+      <div style="background:#080e1c;border:1px solid #263a5e;border-radius:0 0 7px 7px;padding:16px 18px;overflow-x:auto;">
+        <code style="font-family:monospace;font-size:12.5px;color:#d8e2f4;white-space:pre;display:block;line-height:1.7;"><span style="color:#8b6ff0;">Authorization:</span> <span style="color:#7dd8f5;">Bearer odoo_xxxxxxxxxxxxxxxxxxxx</span></code>
+      </div>
+    </div>
+
+    <!-- code block 2 -->
+    <div style="margin-bottom:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#111827;border:1px solid #263a5e;border-bottom:none;border-radius:7px 7px 0 0;padding:6px 14px;">
+        <div style="display:flex;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:#263a5e;display:inline-block;"></span><span style="width:9px;height:9px;border-radius:50%;background:#263a5e;display:inline-block;"></span><span style="width:9px;height:9px;border-radius:50%;background:#263a5e;display:inline-block;"></span></div>
+        <span style="font-size:10px;font-weight:600;color:#3d4e6a;text-transform:uppercase;letter-spacing:0.5px;">Shell · List Products</span>
+      </div>
+      <div style="background:#080e1c;border:1px solid #263a5e;border-radius:0 0 7px 7px;padding:16px 18px;overflow-x:auto;">
+        <code style="font-family:monospace;font-size:12.5px;color:#d8e2f4;white-space:pre;display:block;line-height:1.7;"><span style="color:#3d4e6a;"># Fetch all active products with a domain filter</span>
+<span style="color:#8b6ff0;">curl</span> <span style="color:#7dd8f5;">https://your-odoo.com/api/v1/product/template</span> \
+  <span style="color:#f0a020;">-H</span> <span style="color:#7dd8f5;">"Authorization: Bearer odoo_xxxxxxxxxxxxxxxxxxxx"</span> \
+  <span style="color:#f0a020;">-G</span> <span style="color:#f0a020;">--data-urlencode</span> <span style="color:#7dd8f5;">'domain=[["active","=",true]]'</span> \
+  <span style="color:#f0a020;">--data-urlencode</span> <span style="color:#7dd8f5;">'limit=20'</span></code>
+      </div>
+    </div>
+  </div>
+
+  <!-- divider -->
+  <div style="height:1px;background:#1e2d47;margin-bottom:48px;"></div>
+
+  <!-- ── GETTING STARTED ── -->
+  <div style="margin-bottom:48px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <div style="font-size:16px;font-weight:700;color:#eef2ff;white-space:nowrap;">Getting Started</div>
+      <div style="flex:1;height:1px;background:#1e2d47;"></div>
+    </div>
+
+    <!-- step 1 -->
+    <div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #1e2d47;">
+      <div style="width:28px;height:28px;background:#151f33;border:1px solid #263a5e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4faff5;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;">1</div>
+      <div><div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:4px;">Install Odoo Nexus</div><div style="font-size:13px;color:#6b7fa0;">Install the module from Apps. No extra server dependencies — Nexus activates and is ready immediately after install.</div></div>
+    </div>
+    <!-- step 2 -->
+    <div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #1e2d47;">
+      <div style="width:28px;height:28px;background:#151f33;border:1px solid #263a5e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4faff5;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;">2</div>
+      <div><div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:4px;">Create an API User</div><div style="font-size:13px;color:#6b7fa0;">Navigate to <code style="font-family:monospace;font-size:11px;background:#151f33;border:1px solid #263a5e;border-radius:4px;padding:1px 5px;color:#7dd8f5;">Odoo Nexus → API Users</code>, create a new user, and copy the generated API key.</div></div>
+    </div>
+    <!-- step 3 -->
+    <div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #1e2d47;">
+      <div style="width:28px;height:28px;background:#151f33;border:1px solid #263a5e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4faff5;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;">3</div>
+      <div><div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:4px;">Scan for Endpoints</div><div style="font-size:13px;color:#6b7fa0;">Open <code style="font-family:monospace;font-size:11px;background:#151f33;border:1px solid #263a5e;border-radius:4px;padding:1px 5px;color:#7dd8f5;">Odoo Nexus → Dashboard</code> and click <strong style="color:#d8e2f4;">Scan Modules</strong>. Nexus registers endpoints for every installed module automatically.</div></div>
+    </div>
+    <!-- step 4 -->
+    <div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #1e2d47;">
+      <div style="width:28px;height:28px;background:#151f33;border:1px solid #263a5e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4faff5;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;">4</div>
+      <div><div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:4px;">Explore the API Hub</div><div style="font-size:13px;color:#6b7fa0;">Click <strong style="color:#d8e2f4;">API Docs</strong> to open the interactive hub — browse by module, test endpoints in the sandbox, or export an OpenAPI spec for your team.</div></div>
+    </div>
+    <!-- step 5 -->
+    <div style="display:flex;gap:16px;padding:16px 0;">
+      <div style="width:28px;height:28px;background:#151f33;border:1px solid #263a5e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#4faff5;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;">5</div>
+      <div><div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:4px;">Chat with Nexa</div><div style="font-size:13px;color:#6b7fa0;">Use the <strong style="color:#d8e2f4;">Nexa AI</strong> panel to ask questions in plain English, generate integration code, or debug any endpoint — powered by your preferred AI provider.</div></div>
+    </div>
+  </div>
+
+  <!-- divider -->
+  <div style="height:1px;background:#1e2d47;margin-bottom:48px;"></div>
+
+  <!-- ── THE NEXUS SUITE ── -->
+  <div style="margin-bottom:16px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <div style="font-size:16px;font-weight:700;color:#eef2ff;white-space:nowrap;">The Nexus Suite</div>
+      <div style="flex:1;height:1px;background:#1e2d47;"></div>
+    </div>
+
+    <!-- banner image -->
+    <div style="border:1px solid #1e2d47;border-radius:8px;overflow:hidden;margin-bottom:12px;">
+      <img src="Nexus-Nexa-Logos.png" alt="Nexus and Nexa" style="width:100%;max-height:180px;object-fit:cover;object-position:center;display:block;"/>
+    </div>
+
+    <!-- 3 suite cards -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:240px;background:#151f33;border:1px solid #1e2d47;border-radius:8px;padding:16px;">
+        <div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:5px;">Odoo Nexus</div>
+        <div style="font-size:12px;color:#6b7fa0;line-height:1.55;">REST API gateway, endpoint auto-discovery, interactive docs hub, and OpenAPI export.</div>
+      </div>
+      <div style="flex:1;min-width:240px;background:#151f33;border:1px solid #1e2d47;border-radius:8px;padding:16px;">
+        <div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:5px;">Nexus Module Builder</div>
+        <div style="font-size:12px;color:#6b7fa0;line-height:1.55;">AI-powered scaffolding for building custom Odoo modules, models, views, and API endpoints.</div>
+      </div>
+      <div style="flex:1;min-width:240px;background:#151f33;border:1px solid #1e2d47;border-radius:8px;padding:16px;">
+        <div style="font-size:13px;font-weight:700;color:#dde8ff;margin-bottom:5px;">Nexa AI</div>
+        <div style="font-size:12px;color:#6b7fa0;line-height:1.55;">Global agentic AI assistant embedded across the entire Odoo instance — context-aware and always on.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div style="background:#111827;border-top:1px solid #1e2d47;padding:18px 40px;">
+  <div style="max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:22px;height:22px;border-radius:4px;overflow:hidden;border:1px solid #263a5e;flex-shrink:0;">
+        <img src="Nexus-Logo.png" style="width:22px;height:22px;object-fit:cover;display:block;"/>
+      </div>
+      <span style="font-size:12px;color:#3d4e6a;"><strong style="color:#6b7fa0;font-weight:600;">Odoo Nexus</strong> &nbsp;v0.2.0 &nbsp;·&nbsp; LGPL-3</span>
+    </div>
+    <span style="font-size:12px;color:#3d4e6a;">Built by <strong style="color:#4faff5;font-weight:600;">Infinicore Innovations</strong></span>
+  </div>
+</div>
+
+</body>
+</html>

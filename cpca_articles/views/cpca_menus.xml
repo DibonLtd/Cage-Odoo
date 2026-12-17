@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cpca_root" name="Articles" sequence="60"
+              groups="cpca_articles.group_cpca_articles_user"/>
+    <menuitem id="menu_cpca_resources" name="Resources" parent="menu_cpca_root" sequence="10"
+              action="action_cpca_resource"/>
+    <menuitem id="menu_cpca_insights" name="Insights" parent="menu_cpca_root" sequence="20"
+              action="action_cpca_insight"/>
+    <menuitem id="menu_cpca_configuration" name="Configuration" parent="menu_cpca_root" sequence="90"
+              groups="cpca_articles.group_cpca_articles_manager"/>
+    <menuitem id="menu_cpca_categories" name="Categories" parent="menu_cpca_configuration" sequence="10"
+              action="action_cpca_article_category"/>
+    <menuitem id="menu_cpca_resource_types" name="Resource Types" parent="menu_cpca_configuration" sequence="20"
+              action="action_cpca_resource_type"/>
+</odoo>

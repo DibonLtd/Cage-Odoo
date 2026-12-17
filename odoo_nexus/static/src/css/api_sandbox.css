@@ -1,0 +1,56 @@
+/* ============================================================
+   API Test Sandbox — styles for #api-sandbox-container
+   ============================================================ */
+
+.sb-toolbar {
+    padding: 4px 0;
+}
+
+#sb-send-btn {
+    min-width: 140px;
+}
+
+#sb-status-badge .badge,
+#sb-status-badge span {
+    font-size: 0.9em;
+    padding: 4px 10px;
+}
+
+#sb-response-section {
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 12px;
+}
+
+#sb-response-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+#sb-response-body {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 6px;
+    padding: 16px;
+    overflow: auto;
+    max-height: 450px;
+    font-size: 12px;
+    font-family: 'Courier New', Courier, monospace;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.5;
+    margin: 0;
+}
+
+#sb-copy-btn {
+    font-size: 12px;
+    padding: 2px 8px;
+}
+
+/* Method badge colors in sandbox URL preview */
+.sb-method-get    { background: #17a2b8 !important; }
+.sb-method-post   { background: #28a745 !important; }
+.sb-method-put    { background: #ffc107 !important; color: #212529 !important; }
+.sb-method-patch  { background: #fd7e14 !important; }
+.sb-method-delete { background: #dc3545 !important; }

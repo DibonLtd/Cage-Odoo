@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View for API Endpoints -->
+    <record id="api_endpoint_list" model="ir.ui.view">
+        <field name="name">api.endpoint.list</field>
+        <field name="model">api.endpoint</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="full_endpoint_url" widget="url"/>
+                <field name="method"/>
+                <field name="model_id"/>
+                <field name="module_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Form View for API Endpoints -->
+    <record id="api_endpoint_form" model="ir.ui.view">
+        <field name="name">api.endpoint.form</field>
+        <field name="model">api.endpoint</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="play_arrow" name="action_test_endpoint" type="object" string="Test Endpoint">
+                            <field name="active" invisible="1"/>
+                        </button>
+                        <button class="oe_stat_button" icon="code" name="action_generate_code" type="object" string="Generate Code">
+                            <field name="active" invisible="1"/>
+                        </button>
+                    </div>
+                    <field name="active" widget="boolean_toggle"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Endpoint Name"/></h1>
+                    </div>
+                    <group string="Endpoint Information">
+                        <field name="full_endpoint_url" widget="url" readonly="1"/>
+                        <field name="path"/>
+                        <field name="method"/>
+                        <field name="version"/>
+                    </group>
+                    <group string="Model Configuration">
+                        <field name="model_id"/>
+                        <field name="module_id"/>
+                    </group>
+                    <group string="Authentication">
+                        <field name="authenticated_only"/>
+                    </group>
+                    <group string="Test Configuration">
+                        <field name="test_api_user_id" placeholder="Select API user for testing"/>
+                        <field name="test_data" widget="ace" options="{'mode': 'javascript'}" placeholder='{"key": "value"}'/>
+                    </group>
+                    <group string="Custom Code">
+                        <field name="use_custom_code" widget="boolean_toggle"/>
+                        <field name="custom_code" widget="ace" options="{'mode': 'python'}" style="min-height: 300px;"/>
+                    </group>
+                    <group string="Last Test Result">
+                        <field name="last_test_result" widget="ace" options="{'mode': 'javascript'}" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Specification">
+                            <group string="Path Parameters" col="1">
+                                <field name="path_params_description" nolabel="1"
+                                       placeholder="/{id} — The record ID to retrieve or update"/>
+                            </group>
+                            <group string="Sample Request Body" col="1">
+                                <field name="sample_request" widget="ace" options="{'mode': 'javascript'}" nolabel="1"
+                                       style="min-height: 180px;"/>
+                            </group>
+                            <group string="Sample Response" col="1">
+                                <field name="sample_response" widget="ace" options="{'mode': 'javascript'}" nolabel="1"
+                                       style="min-height: 180px;"/>
+                            </group>
+                            <group string="Notes" col="1">
+                                <field name="endpoint_notes" nolabel="1"
+                                       placeholder="Usage notes, authentication requirements, rate limits…"/>
+                            </group>
+                        </page>
+                        <page string="Details">
+                            <field name="description"/>
+                        </page>
+                        <page string="Parameters">
+                            <field name="parameters" widget="ace" options="{'mode': 'javascript'}"/>
+                        </page>
+                        <page string="Response Format">
+                            <field name="response_format" widget="ace" options="{'mode': 'javascript'}"/>
+                        </page>
+                        <page string="Required Permissions">
+                            <field name="required_permissions"/>
+                        </page>
+                        <page string="Test History">
+                            <field name="log_ids">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="request_method"/>
+                                    <field name="response_status"/>
+                                    <field name="response_time_ms"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Search View for API Endpoints -->
+    <record id="api_endpoint_search" model="ir.ui.view">
+        <field name="name">api.endpoint.search</field>
+        <field name="model">api.endpoint</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="path"/>
+                <filter string="Active" name="active" domain="[('active','=',True)]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

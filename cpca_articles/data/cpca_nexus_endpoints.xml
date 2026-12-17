@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nexus entries for the routes in controllers/nexus_api.py. The routes are code, not
+     Nexus endpoint code: these records give them a place in Nexus's endpoint list, its
+     per-key permissions and its request log. Archive one to switch its route off. -->
+<odoo>
+    <record id="nexus_endpoint_categories" model="api.endpoint">
+        <field name="name">CPCA: active categories</field>
+        <field name="path">/cpca/categories</field>
+        <field name="method">GET</field>
+        <field name="module_id" ref="base.module_cpca_articles"/>
+        <field name="authenticated_only" eval="True"/>
+        <field name="description">Active article categories: [{"slug", "name"}]. Same data as cpca.article.category.cpca_active_list.</field>
+        <field name="endpoint_notes">Served by cpca_articles/controllers/nexus_api.py; the endpoint code fields are not used.</field>
+    </record>
+
+    <record id="nexus_endpoint_resource_types" model="api.endpoint">
+        <field name="name">CPCA: active resource types</field>
+        <field name="path">/cpca/resource-types</field>
+        <field name="method">GET</field>
+        <field name="module_id" ref="base.module_cpca_articles"/>
+        <field name="authenticated_only" eval="True"/>
+        <field name="description">Active resource types: [{"slug", "name", "icon"}]. Same data as cpca.resource.type.cpca_active_list.</field>
+        <field name="endpoint_notes">Served by cpca_articles/controllers/nexus_api.py; the endpoint code fields are not used.</field>
+    </record>
+
+    <record id="nexus_endpoint_articles" model="api.endpoint">
+        <field name="name">CPCA: published articles</field>
+        <field name="path">/cpca/articles</field>
+        <field name="method">GET</field>
+        <field name="module_id" ref="base.module_cpca_articles"/>
+        <field name="authenticated_only" eval="True"/>
+        <field name="description">Published article summaries. Same data as cpca.article.cpca_published_list.</field>
+        <field name="parameters">{"kind": "optional: resource or insight", "featured": "optional: true, false, 1 or 0"}</field>
+        <field name="endpoint_notes">Served by cpca_articles/controllers/nexus_api.py; the endpoint code fields are not used.</field>
+    </record>
+
+    <record id="nexus_endpoint_article" model="api.endpoint">
+        <field name="name">CPCA: published article</field>
+        <field name="path">/cpca/articles/&lt;string:kind&gt;/&lt;string:slug&gt;</field>
+        <field name="method">GET</field>
+        <field name="module_id" ref="base.module_cpca_articles"/>
+        <field name="authenticated_only" eval="True"/>
+        <field name="description">One published article with body_html, or false. Same data as cpca.article.cpca_published_get.</field>
+        <field name="endpoint_notes">Served by cpca_articles/controllers/nexus_api.py; the endpoint code fields are not used.</field>
+    </record>
+
+    <record id="nexus_endpoint_article_file" model="api.endpoint">
+        <field name="name">CPCA: published article file</field>
+        <field name="path">/cpca/articles/&lt;string:kind&gt;/&lt;string:slug&gt;/files/&lt;string:key&gt;</field>
+        <field name="method">GET</field>
+        <field name="module_id" ref="base.module_cpca_articles"/>
+        <field name="authenticated_only" eval="True"/>
+        <field name="description">Cover, download or body image (key: cover, download, img-ID) as {"filename", "mimetype", "data_b64"}, or false. Same data as cpca.article.cpca_published_file.</field>
+        <field name="endpoint_notes">Served by cpca_articles/controllers/nexus_api.py; the endpoint code fields are not used.</field>
+    </record>
+</odoo>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_business_law" model="cpca.article.category">
+        <field name="name">Business Law</field>
+        <field name="slug">business-law</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="category_family_law" model="cpca.article.category">
+        <field name="name">Family Law</field>
+        <field name="slug">family-law</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="category_immigration_law" model="cpca.article.category">
+        <field name="name">Immigration Law</field>
+        <field name="slug">immigration-law</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="category_conveyancing_law" model="cpca.article.category">
+        <field name="name">Conveyancing Law</field>
+        <field name="slug">conveyancing-law</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="category_trade_law" model="cpca.article.category">
+        <field name="name">Trade Law</field>
+        <field name="slug">trade-law</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="category_trade_enterprise" model="cpca.article.category">
+        <field name="name">Trade &amp; Enterprise</field>
+        <field name="slug">trade-enterprise</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="category_private_client" model="cpca.article.category">
+        <field name="name">Private Client</field>
+        <field name="slug">private-client</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="category_crisis_advisory" model="cpca.article.category">
+        <field name="name">Crisis Advisory</field>
+        <field name="slug">crisis-advisory</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="category_intellectual_property" model="cpca.article.category">
+        <field name="name">Intellectual Property</field>
+        <field name="slug">intellectual-property</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="type_legal_brief" model="cpca.resource.type">
+        <field name="name">Legal Brief</field>
+        <field name="slug">legal-brief</field>
+        <field name="icon">file-text</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="type_free_template" model="cpca.resource.type">
+        <field name="name">Free Template</field>
+        <field name="slug">free-template</field>
+        <field name="icon">download</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="type_law_update" model="cpca.resource.type">
+        <field name="name">Law Update</field>
+        <field name="slug">law-update</field>
+        <field name="icon">newspaper</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="type_business_guide" model="cpca.resource.type">
+        <field name="name">Business Guide</field>
+        <field name="slug">business-guide</field>
+        <field name="icon">book-open</field>
+        <field name="sequence">40</field>
+    </record>
+</odoo>

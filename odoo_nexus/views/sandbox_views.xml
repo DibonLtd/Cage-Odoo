@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_api_sandbox_form" model="ir.ui.view">
+        <field name="name">api.sandbox.form</field>
+        <field name="model">api.sandbox</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>API Test Sandbox</h1>
+                    </div>
+                    <group string="Request Configuration">
+                        <group>
+                            <field name="endpoint_id" options="{'no_create': True}"/>
+                            <field name="api_user_id" options="{'no_create': True}"/>
+                            <field name="http_method" readonly="1"/>
+                            <field name="record_id_param" placeholder="e.g. 42 (appended to URL)"/>
+                        </group>
+                        <group>
+                            <field name="request_url" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Request Body"
+                           invisible="not http_method or http_method not in ('POST', 'PUT', 'PATCH')">
+                        <field name="request_body" widget="ace" options="{'mode': 'javascript'}" nolabel="1"/>
+                    </group>
+                    <group string="Extra Headers">
+                        <field name="custom_headers" widget="ace" options="{'mode': 'javascript'}" nolabel="1"/>
+                    </group>
+                    <!-- Hidden int fields read by JS to get selected record IDs for RPC -->
+                    <div style="display:none;">
+                        <field name="endpoint_id_val"/>
+                        <field name="api_user_id_val"/>
+                    </div>
+                    <!-- JS renders Send toolbar + response output here -->
+                    <div id="api-sandbox-container"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Pre-configured AI Providers -->
+  <record id="ai_provider_google" model="ai.provider">
+    <field name="name">Google Gemini</field>
+    <field name="code">google</field>
+    <field name="active">True</field>
+  </record>
+
+  <record id="ai_provider_openai" model="ai.provider">
+    <field name="name">OpenAI</field>
+    <field name="code">openai</field>
+    <field name="active">True</field>
+  </record>
+
+  <record id="ai_provider_anthropic" model="ai.provider">
+    <field name="name">Anthropic</field>
+    <field name="code">anthropic</field>
+    <field name="active">True</field>
+  </record>
+
+  <record id="ai_provider_mistral" model="ai.provider">
+    <field name="name">Mistral AI</field>
+    <field name="code">mistral</field>
+    <field name="active">True</field>
+  </record>
+
+  <!-- Pre-configured AI Models -->
+  <!-- Google Gemini Models -->
+  <record id="ai_model_gemini_flash" model="ai.model">
+    <field name="name">Gemini 2.0 Flash</field>
+    <field name="provider_id" ref="ai_provider_google"/>
+    <field name="technical_name">gemini-2.0-flash</field>
+    <field name="files_allowed">True</field>
+    <field name="images_allowed">True</field>
+    <field name="max_files">10</field>
+    <field name="creativity_preset">balanced</field>
+    <field name="length_preset">long</field>
+    <field name="active">True</field>
+  </record>
+
+  <record id="ai_model_gemini_pro" model="ai.model">
+    <field name="name">Gemini 2.0 Pro</field>
+    <field name="provider_id" ref="ai_provider_google"/>
+    <field name="technical_name">gemini-2.0-pro</field>
+    <field name="files_allowed">True</field>
+    <field name="images_allowed">True</field>
+    <field name="max_files">10</field>
+    <field name="creativity_preset">balanced</field>
+    <field name="length_preset">long</field>
+    <field name="active">True</field>
+  </record>
+
+  <!-- OpenAI Models -->
+  <record id="ai_model_gpt4o" model="ai.model">
+    <field name="name">GPT-4o</field>
+    <field name="provider_id" ref="ai_provider_openai"/>
+    <field name="technical_name">gpt-4o</field>
+    <field name="files_allowed">True</field>
+    <field name="images_allowed">True</field>
+    <field name="max_files">10</field>
+    <field name="creativity_preset">balanced</field>
+    <field name="length_preset">long</field>
+    <field name="active">True</field>
+  </record>
+
+  <record id="ai_model_gpt4_turbo" model="ai.model">
+    <field name="name">GPT-4 Turbo</field>
+    <field name="provider_id" ref="ai_provider_openai"/>
+    <field name="technical_name">gpt-4-turbo</field>
+    <field name="files_allowed">True</field>
+    <field name="images_allowed">True</field>
+    <field name="max_files">10</field>
+    <field name="creativity_preset">balanced</field>
+    <field name="length_preset">long</field>
+    <field name="active">True</field>
+  </record>
+
+  <!-- Anthropic Models -->
+  <record id="ai_model_claude_opus" model="ai.model">
+    <field name="name">Claude 3.5 Sonnet</field>
+    <field name="provider_id" ref="ai_provider_anthropic"/>
+    <field name="technical_name">claude-3-5-sonnet-20241022</field>
+    <field name="files_allowed">True</field>
+    <field name="images_allowed">True</field>
+    <field name="max_files">5</field>
+    <field name="creativity_preset">balanced</field>
+    <field name="length_preset">long</field>
+    <field name="active">True</field>
+  </record>
+
+  <record id="ai_model_claude_haiku" model="ai.model">
+    <field name="name">Claude 3.5 Haiku</field>
+    <field name="provider_id" ref="ai_provider_anthropic"/>
+    <field name="technical_name">claude-3-5-haiku-20241022</field>
+    <field name="files_allowed">True</field>
+    <field name="images_allowed">True</field>
+    <field name="max_files">5</field>
+    <field name="creativity_preset">balanced</field>
+    <field name="length_preset">long</field>
+    <field name="active">True</field>
+  </record>
+
+  <!-- Mistral Models -->
+  <record id="ai_model_mistral_large" model="ai.model">
+    <field name="name">Mistral Large</field>
+    <field name="provider_id" ref="ai_provider_mistral"/>
+    <field name="technical_name">mistral-large-latest</field>
+    <field name="files_allowed">True</field>
+    <field name="images_allowed">True</field>
+    <field name="max_files">10</field>
+    <field name="creativity_preset">balanced</field>
+    <field name="length_preset">long</field>
+    <field name="active">True</field>
+  </record>
+
+  <record id="ai_model_mistral_small" model="ai.model">
+    <field name="name">Mistral Small</field>
+    <field name="provider_id" ref="ai_provider_mistral"/>
+    <field name="technical_name">mistral-small-latest</field>
+    <field name="files_allowed">False</field>
+    <field name="images_allowed">False</field>
+    <field name="creativity_preset">balanced</field>
+    <field name="length_preset">long</field>
+    <field name="active">True</field>
+  </record>
+</odoo>

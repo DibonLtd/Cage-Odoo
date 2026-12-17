@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_cpca_article_category_user,cpca.article.category user,cpca.article.category,cpca_articles.group_cpca_articles_user,r,
+access_cpca_article_category_manager,cpca.article.category manager,cpca.article.category,cpca_articles.group_cpca_articles_manager,crud,
+access_cpca_article_category_website,cpca.article.category website,cpca.article.category,cpca_articles.group_cpca_articles_website,r,
+access_cpca_resource_type_user,cpca.resource.type user,cpca.resource.type,cpca_articles.group_cpca_articles_user,r,
+access_cpca_resource_type_manager,cpca.resource.type manager,cpca.resource.type,cpca_articles.group_cpca_articles_manager,crud,
+access_cpca_resource_type_website,cpca.resource.type website,cpca.resource.type,cpca_articles.group_cpca_articles_website,r,
+access_cpca_article_user,cpca.article user,cpca.article,cpca_articles.group_cpca_articles_user,crud,
+access_cpca_article_manager,cpca.article manager,cpca.article,cpca_articles.group_cpca_articles_manager,crud,
+access_cpca_article_website,cpca.article website,cpca.article,cpca_articles.group_cpca_articles_website,r,"[('state','=','published')]"

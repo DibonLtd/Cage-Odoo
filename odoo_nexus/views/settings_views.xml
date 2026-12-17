@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Standalone Settings View for Odoo Nexus - Beautiful Form -->
+    <record id="view_odoo_nexus_settings_form" model="ir.ui.view">
+        <field name="name">odoo.nexus.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Nexa Settings">
+                <sheet>
+                    <div class="oe_title">
+                        <h1 class="mb0">Odoo Nexus Settings</h1>
+                        <p class="text-muted">Configure your AI assistant instructions and preferences</p>
+                    </div>
+                    <group string="Nexa AI Settings" col="1">
+                        <p class="text-muted" style="margin-bottom: 10px;">
+                            These instructions will be included in every Nexa AI prompt. Use this to customize the AI's behavior, personality, and expertise.
+                        </p>
+                        <field name="ai_custom_instructions" widget="text" nolabel="1" placeholder="I am Nexa, created by Gasine First..." style="height: 200px;"/>
+                    </group>
+                    <group col="1">
+                        <p class="text-muted" style="font-size: 12px;">
+                            <b>Tip:</b> The AI will always know it was created by Gasine First. Add any additional custom instructions above.
+                        </p>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

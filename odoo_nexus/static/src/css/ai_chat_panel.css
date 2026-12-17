@@ -1,0 +1,275 @@
+/* ============================================================
+   AI Chat Panel — Floating assistant for api.endpoint form
+   ============================================================ */
+
+/* --- Float button ----------------------------------------- */
+#ai-chat-float-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    background: var(--bs-primary, #875A7B);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    transition: background 0.2s, transform 0.15s;
+    user-select: none;
+}
+
+#ai-chat-float-btn:hover {
+    background: var(--bs-primary-dark, #6d4666);
+    transform: translateY(-1px);
+}
+
+/* --- Panel ------------------------------------------------- */
+#ai-chat-panel {
+    position: fixed;
+    bottom: 76px;
+    right: 24px;
+    width: 380px;
+    height: 520px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    display: none;
+    flex-direction: column;
+    z-index: 9989;
+    overflow: hidden;
+}
+
+#ai-chat-panel.ai-chat-open {
+    display: flex;
+}
+
+/* --- Panel header ------------------------------------------ */
+#ai-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bs-primary, #875A7B);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+#ai-chat-header-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#ai-chat-close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 2px;
+    opacity: 0.8;
+    transition: opacity 0.15s;
+}
+
+#ai-chat-close-btn:hover {
+    opacity: 1;
+}
+
+/* --- Quick actions bar ------------------------------------ */
+#ai-chat-quick-actions {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #f8f5f8;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.ai-quick-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    border: 1px solid var(--bs-primary, #875A7B);
+    color: var(--bs-primary, #875A7B);
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+}
+
+.ai-quick-btn:hover {
+    background: var(--bs-primary, #875A7B);
+    color: #fff;
+}
+
+/* --- Messages area ---------------------------------------- */
+#ai-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-behavior: smooth;
+}
+
+/* --- Individual messages ---------------------------------- */
+.ai-msg {
+    max-width: 88%;
+    font-size: 13px;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.ai-msg-user {
+    align-self: flex-end;
+    background: var(--bs-primary, #875A7B);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 14px 14px 2px 14px;
+}
+
+.ai-msg-assistant {
+    align-self: flex-start;
+    background: #f3f0f3;
+    color: #2d2d2d;
+    padding: 10px 12px;
+    border-radius: 2px 14px 14px 14px;
+}
+
+/* Code blocks inside assistant messages */
+.ai-msg-assistant pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 6px;
+    padding: 10px;
+    overflow-x: auto;
+    font-size: 12px;
+    margin: 8px 0 4px 0;
+    white-space: pre-wrap;
+}
+
+.ai-msg-assistant code {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Inline code spans */
+.ai-msg-assistant p code {
+    background: rgba(0,0,0,0.08);
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* Apply Code button */
+.ai-apply-code-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    background: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.ai-apply-code-btn:hover {
+    background: #218838;
+}
+
+/* --- Loading indicator ------------------------------------ */
+#ai-chat-loading {
+    display: none;
+    font-size: 12px;
+    font-style: italic;
+    color: #888;
+    padding: 4px 12px 8px;
+    flex-shrink: 0;
+}
+
+#ai-chat-loading.ai-loading-active {
+    display: block;
+}
+
+/* Animated dots */
+#ai-chat-loading::after {
+    content: '';
+    animation: ai-dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes ai-dots {
+    0%   { content: ''; }
+    25%  { content: '.'; }
+    50%  { content: '..'; }
+    75%  { content: '...'; }
+    100% { content: ''; }
+}
+
+/* --- Input row -------------------------------------------- */
+#ai-chat-input-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 8px 10px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    flex-shrink: 0;
+    background: #fff;
+}
+
+#ai-chat-input {
+    flex: 1;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 13px;
+    resize: none;
+    outline: none;
+    min-height: 36px;
+    max-height: 100px;
+    overflow-y: auto;
+    line-height: 1.4;
+    font-family: inherit;
+    transition: border-color 0.15s;
+}
+
+#ai-chat-input:focus {
+    border-color: var(--bs-primary, #875A7B);
+}
+
+#ai-chat-send-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bs-primary, #875A7B);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+}
+
+#ai-chat-send-btn:hover {
+    background: var(--bs-primary-dark, #6d4666);
+}
+
+#ai-chat-send-btn:disabled {
+    background: #ccc;
+    cursor: default;
+}

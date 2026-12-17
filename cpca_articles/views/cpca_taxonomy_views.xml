@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cpca_article_category_list" model="ir.ui.view">
+        <field name="name">cpca.article.category.list</field>
+        <field name="model">cpca.article.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="slug"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_cpca_article_category" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">cpca.article.category</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_cpca_resource_type_list" model="ir.ui.view">
+        <field name="name">cpca.resource.type.list</field>
+        <field name="model">cpca.resource.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="slug"/>
+                <field name="icon"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_cpca_resource_type" model="ir.actions.act_window">
+        <field name="name">Resource Types</field>
+        <field name="res_model">cpca.resource.type</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

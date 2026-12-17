@@ -1,0 +1,8 @@
+# Requirements for the Odoo instance. Install with:
+#   python -m pip install -r custom_addons/requirements.txt
+openpyxl
+openai
+anthropic
+google-genai
+markdown-it-py[linkify,plugins]
+mistralai

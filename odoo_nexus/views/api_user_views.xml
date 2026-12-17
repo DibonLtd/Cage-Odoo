@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View for API Users -->
+    <record id="api_user_list" model="ir.ui.view">
+        <field name="name">api.user.list</field>
+        <field name="model">api.user</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="active"/>
+                <field name="api_key_prefix"/>
+                <field name="request_count"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Form View for API Users -->
+    <record id="api_user_form" model="ir.ui.view">
+        <field name="name">api.user.form</field>
+        <field name="model">api.user</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="key">
+                            <field name="request_count" widget="statinfo" string="Requests"/>
+                        </button>
+                        <button class="oe_stat_button" icon="refresh" type="object" name="action_scan_modules" string="Scan Modules">
+                            <field name="request_count" invisible="1"/>
+                        </button>
+                    </div>
+                    <field name="active" widget="boolean_toggle"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="User Name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="api_key" string="API Key"/>
+                            <div class="o_row" name="api_key_row">
+                                <field name="api_key" readonly="1" class="oe_read_only" style="font-family: monospace;"/>
+                                <button name="action_copy_key" type="object" icon="content_copy" class="btn-link" title="Copy API Key"/>
+                                <button name="action_regenerate_key" type="object" string="Regenerate" class="btn-link"/>
+                            </div>
+                            <field name="api_key_prefix" readonly="1" class="oe_grey"/>
+                        </group>
+                        <group>
+                            <field name="expire_date"/>
+                            <field name="access_all_endpoints"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Allowed Endpoints">
+                            <p class="text-muted" invisible="access_all_endpoints">Leave empty if "Access All Endpoints" is checked above.</p>
+                            <field name="permissions" invisible="access_all_endpoints">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="path"/>
+                                    <field name="method"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Request Logs">
+                            <field name="log_ids">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="request_method"/>
+                                    <field name="request_path"/>
+                                    <field name="response_status"/>
+                                    <field name="response_time_ms"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Search View for API Users -->
+    <record id="api_user_search" model="ir.ui.view">
+        <field name="name">api.user.search</field>
+        <field name="model">api.user</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Active" name="active" domain="[('active','=',True)]"/>
+            </search>
+        </field>
+    </record>
+</odoo>
